@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Técnicos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding list-content">
+  <!-- Mensagem quando não há técnicos -->
+  <div *ngIf="tecnicos.length === 0" class="empty-state">
+    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <h3>Nenhum técnico cadastrado</h3>
+    <p>Cadastre um novo técnico para começar.</p>
+    <ion-button routerLink="/cadastro-tecnico" fill="outline">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      Cadastrar Técnico
+    </ion-button>
+  </div>
+
+  <!-- Lista de técnicos -->
+  <ion-card *ngFor="let tecnico of tecnicos" class="tecnico-card">
+    <ion-card-header>
+      <ion-card-subtitle>
+        <ion-badge [color]="getCorSituacao(tecnico.situacao)">{{ tecnico.situacao }}</ion-badge>
+      </ion-card-subtitle>
+      <ion-card-title>{{ tecnico.nome }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item lines="none" class="info-item">
+        <ion-icon name="hardware-chip-outline" slot="start" color="tertiary"></ion-icon>
+        <ion-label>
+          <p>Especialidade</p>
+          <h3>{{ tecnico.especialidade }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none" class="info-item">
+        <ion-icon name="call-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Contato</p>
+          <h3>{{ tecnico.contato }}</h3>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+
+    <!-- Botão de excluir -->
+    <ion-button fill="clear" color="danger" class="delete-btn" (click)="excluir(tecnico.id)">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Excluir
+    </ion-button>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,67 @@
+.menu-content {
+  --background: #0f111a;
+}
+
+.menu-header {
+  text-align: center;
+  padding: 1.5rem 0 1rem;
+
+  .menu-icon {
+    font-size: 3.5rem;
+    color: #4facfe;
+  }
+
+  h2 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  p {
+    margin: 0;
+    color: #a0aabf;
+    font-size: 0.9rem;
+  }
+}
+
+.menu-card {
+  border-radius: 16px;
+  margin: 6px;
+  background: #1e2235;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover, &:active {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-content {
+    text-align: center;
+    padding: 1rem 0.5rem;
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-titulo {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+}
+
+.sair-btn {
+  margin-top: 1.5rem;
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+}

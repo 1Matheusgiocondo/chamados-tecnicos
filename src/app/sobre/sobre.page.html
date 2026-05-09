@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding sobre-content">
+  <div class="sobre-container">
+    <!-- Logo e Nome -->
+    <div class="sobre-logo">
+      <ion-icon name="construct-outline" class="logo-icon"></ion-icon>
+      <h1>Chamados Técnicos</h1>
+      <p class="versao">Versão 1.0.0</p>
+    </div>
+
+    <!-- Informações -->
+    <ion-card class="sobre-card">
+      <ion-card-content>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-icon name="school-outline" slot="start" color="primary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Aluno</p>
+              <h3>Matheus</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="book-outline" slot="start" color="secondary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Disciplina</p>
+              <h3>Desenvolvimento Mobile</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="bulb-outline" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Objetivo</p>
+              <h3>Desenvolver um aplicativo para controle de chamados técnicos utilizando Ionic/Angular, praticando arrays, formulários, navegação e services.</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-icon name="code-slash-outline" slot="start" color="tertiary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Tecnologias Utilizadas</p>
+              <h3>Ionic Framework, Angular, TypeScript, HTML, SCSS</h3>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Observação -->
+    <ion-card class="obs-card">
+      <ion-card-content>
+        <ion-icon name="information-circle-outline" color="primary"></ion-icon>
+        <p>Este aplicativo não utiliza banco de dados. Os dados são armazenados em arrays e serão perdidos ao fechar o aplicativo.</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

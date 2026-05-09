@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding form-content">
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="person-add-outline" color="primary"></ion-icon>
+        Novo Técnico
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Nome -->
+      <ion-item>
+        <ion-input
+          label="Nome do Técnico *"
+          labelPlacement="floating"
+          [(ngModel)]="nome"
+          placeholder="Nome completo"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <!-- Especialidade -->
+      <ion-item>
+        <ion-select
+          label="Especialidade *"
+          labelPlacement="floating"
+          [(ngModel)]="especialidade"
+          placeholder="Selecione a especialidade"
+          interface="action-sheet">
+          <ion-select-option *ngFor="let e of especialidades" [value]="e">{{ e }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Contato -->
+      <ion-item>
+        <ion-input
+          label="Contato *"
+          labelPlacement="floating"
+          [(ngModel)]="contato"
+          placeholder="Telefone ou e-mail"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <!-- Situação -->
+      <ion-item>
+        <ion-select
+          label="Situação"
+          labelPlacement="floating"
+          [(ngModel)]="situacao"
+          interface="action-sheet">
+          <ion-select-option *ngFor="let s of situacoes" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Botões -->
+      <ion-button expand="block" (click)="salvar()" class="salvar-btn">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Salvar Técnico
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="limparCampos()" class="limpar-btn">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Limpar Campos
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

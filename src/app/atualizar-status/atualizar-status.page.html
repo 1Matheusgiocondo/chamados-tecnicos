@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="chamado ? '/detalhes-chamado/' + chamado.id : '/lista-chamados'" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding form-content">
+  <!-- Chamado não encontrado -->
+  <div *ngIf="!chamado" class="empty-state">
+    <ion-icon name="alert-circle-outline" class="empty-icon"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <ion-button routerLink="/lista-chamados" fill="outline">Voltar à Lista</ion-button>
+  </div>
+
+  <!-- Formulário de atualização -->
+  <div *ngIf="chamado">
+    <ion-card class="form-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="refresh-outline" color="primary"></ion-icon>
+          {{ chamado.titulo }}
+        </ion-card-title>
+        <ion-card-subtitle>Chamado #{{ chamado.id }} - {{ chamado.solicitante }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Novo Status -->
+        <ion-item>
+          <ion-select
+            label="Novo Status"
+            labelPlacement="floating"
+            [(ngModel)]="novoStatus"
+            interface="action-sheet">
+            <ion-select-option *ngFor="let s of statusList" [value]="s">{{ s }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Observação -->
+        <ion-item>
+          <ion-textarea
+            label="Observação do Atendimento"
+            labelPlacement="floating"
+            [(ngModel)]="observacao"
+            placeholder="Registre uma observação sobre o atendimento"
+            rows="4">
+          </ion-textarea>
+        </ion-item>
+
+        <!-- Botão Salvar -->
+        <ion-button expand="block" (click)="salvar()" class="salvar-btn">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Salvar Atualização
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

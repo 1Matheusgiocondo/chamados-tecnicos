@@ -1,0 +1,71 @@
+.resumo-content {
+  --background: #0f111a;
+}
+
+.total-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #1e2235, #2a2f4c);
+  color: white;
+  margin-bottom: 1rem;
+
+  .total-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .total-icon {
+    font-size: 3rem;
+    color: #4facfe;
+  }
+
+  .total-numero {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: white;
+  }
+
+  .total-label {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    color: #a0aabf;
+  }
+}
+
+.resumo-card {
+  border-radius: 16px;
+  background: #1e2235;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1rem;
+
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  ion-item {
+    --background: transparent;
+    --color: #e0e0e0;
+
+    ion-badge {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    ion-label {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      margin-left: 12px;
+    }
+  }
+}

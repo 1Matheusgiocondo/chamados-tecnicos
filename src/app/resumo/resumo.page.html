@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding resumo-content">
+  <!-- Total Geral -->
+  <ion-card class="total-card">
+    <ion-card-content>
+      <div class="total-container">
+        <ion-icon name="document-text-outline" color="primary" class="total-icon"></ion-icon>
+        <div>
+          <h2 class="total-numero">{{ totalChamados }}</h2>
+          <p class="total-label">Total de Chamados</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Por Status -->
+  <ion-card class="resumo-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="flag-outline" color="primary"></ion-icon>
+        Por Status
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-badge color="primary" slot="start">{{ abertos }}</ion-badge>
+        <ion-label>Abertos</ion-label>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-badge color="warning" slot="start">{{ emAtendimento }}</ion-badge>
+        <ion-label>Em Atendimento</ion-label>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-badge color="success" slot="start">{{ concluidos }}</ion-badge>
+        <ion-label>Concluídos</ion-label>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-badge color="danger" slot="start">{{ cancelados }}</ion-badge>
+        <ion-label>Cancelados</ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Por Prioridade -->
+  <ion-card class="resumo-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="alert-circle-outline" color="warning"></ion-icon>
+        Por Prioridade
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-badge color="success" slot="start">{{ baixa }}</ion-badge>
+        <ion-label>Baixa</ion-label>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-badge color="primary" slot="start">{{ media }}</ion-badge>
+        <ion-label>Média</ion-label>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-badge color="warning" slot="start">{{ alta }}</ion-badge>
+        <ion-label>Alta</ion-label>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-badge color="danger" slot="start">{{ urgente }}</ion-badge>
+        <ion-label>Urgente</ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Técnicos -->
+  <ion-card class="resumo-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="people-outline" color="tertiary"></ion-icon>
+        Técnicos
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-badge color="tertiary" slot="start">{{ totalTecnicos }}</ion-badge>
+        <ion-label>Total de Técnicos</ion-label>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-badge color="success" slot="start">{{ tecnicosAtivos }}</ion-badge>
+        <ion-label>Técnicos Ativos</ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

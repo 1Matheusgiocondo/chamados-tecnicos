@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding detail-content">
+  <!-- Chamado não encontrado -->
+  <div *ngIf="!chamado" class="empty-state">
+    <ion-icon name="alert-circle-outline" class="empty-icon"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <ion-button routerLink="/lista-chamados" fill="outline">Voltar à Lista</ion-button>
+  </div>
+
+  <!-- Detalhes do chamado -->
+  <div *ngIf="chamado">
+    <ion-card class="detail-card">
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-badge [color]="getCorPrioridade(chamado.prioridade)">{{ chamado.prioridade }}</ion-badge>
+          <ion-badge [color]="getCorStatus(chamado.status)">{{ chamado.status }}</ion-badge>
+        </ion-card-subtitle>
+        <ion-card-title>{{ chamado.titulo }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-icon name="finger-print-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <p>ID do Chamado</p>
+              <h3>#{{ chamado.id }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <p>Solicitante</p>
+              <h3>{{ chamado.solicitante }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="business-outline" slot="start" color="secondary"></ion-icon>
+            <ion-label>
+              <p>Setor</p>
+              <h3>{{ chamado.setor || 'Não informado' }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="document-text-outline" slot="start" color="tertiary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Descrição</p>
+              <h3>{{ chamado.descricao }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="calendar-outline" slot="start" color="medium"></ion-icon>
+            <ion-label>
+              <p>Data de Abertura</p>
+              <h3>{{ chamado.dataAbertura }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-icon name="build-outline" slot="start" color="success"></ion-icon>
+            <ion-label>
+              <p>Técnico Responsável</p>
+              <h3>{{ chamado.tecnico }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item *ngIf="chamado.observacao">
+            <ion-icon name="chatbubble-outline" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Observação</p>
+              <h3>{{ chamado.observacao }}</h3>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botão para atualizar status -->
+    <ion-button expand="block" (click)="atualizarStatus()" class="update-btn">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Atualizar Status
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding form-content">
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="document-text-outline" color="primary"></ion-icon>
+        Novo Chamado
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Solicitante -->
+      <ion-item>
+        <ion-input
+          label="Solicitante *"
+          labelPlacement="floating"
+          [(ngModel)]="solicitante"
+          placeholder="Nome do solicitante"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <!-- Setor -->
+      <ion-item>
+        <ion-input
+          label="Setor"
+          labelPlacement="floating"
+          [(ngModel)]="setor"
+          placeholder="Setor do solicitante"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <!-- Título -->
+      <ion-item>
+        <ion-input
+          label="Título do Chamado *"
+          labelPlacement="floating"
+          [(ngModel)]="titulo"
+          placeholder="Título do chamado"
+          type="text">
+        </ion-input>
+      </ion-item>
+
+      <!-- Descrição -->
+      <ion-item>
+        <ion-textarea
+          label="Descrição *"
+          labelPlacement="floating"
+          [(ngModel)]="descricao"
+          placeholder="Descreva o problema"
+          rows="3">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Prioridade -->
+      <ion-item>
+        <ion-select
+          label="Prioridade *"
+          labelPlacement="floating"
+          [(ngModel)]="prioridade"
+          placeholder="Selecione a prioridade"
+          interface="action-sheet">
+          <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Data de Abertura -->
+      <ion-item>
+        <ion-input
+          label="Data de Abertura"
+          labelPlacement="floating"
+          [(ngModel)]="dataAbertura"
+          type="date">
+        </ion-input>
+      </ion-item>
+
+      <!-- Técnico Responsável -->
+      <ion-item>
+        <ion-select
+          label="Técnico Responsável *"
+          labelPlacement="floating"
+          [(ngModel)]="tecnico"
+          placeholder="Selecione o técnico"
+          interface="action-sheet">
+          <ion-select-option *ngFor="let t of tecnicosAtivos" [value]="t.nome">{{ t.nome }} - {{ t.especialidade }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Status -->
+      <ion-item>
+        <ion-select
+          label="Status"
+          labelPlacement="floating"
+          [(ngModel)]="status"
+          interface="action-sheet">
+          <ion-select-option *ngFor="let s of statusList" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Aviso se não há técnicos cadastrados -->
+      <ion-note *ngIf="tecnicosAtivos.length === 0" color="warning" class="aviso-tecnico">
+        <ion-icon name="warning-outline"></ion-icon>
+        Nenhum técnico cadastrado. Cadastre técnicos antes de abrir chamados.
+      </ion-note>
+
+      <!-- Botões -->
+      <ion-button expand="block" (click)="salvar()" class="salvar-btn" [disabled]="tecnicosAtivos.length === 0">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Salvar Chamado
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="limparCampos()" class="limpar-btn">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Limpar Campos
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
